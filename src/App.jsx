@@ -3,6 +3,7 @@ import './App.css'
 import Header from './components/Header.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import TodoList from './components/TodoList.jsx'
+import { useLocalStorageTodos } from './hooks/useLocalStorageTodos.js'
 
 const STORAGE_KEY = 'react-learn-todos'
 
@@ -11,25 +12,8 @@ const defaultTodos = [
   { id: 'seed-2', text: '탭 제목에 미완료 개수 표시', done: false },
 ]
 
-function readTodosFromStorage() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return defaultTodos
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return defaultTodos
-    return parsed
-  } catch {
-    return defaultTodos
-  }
-}
-
-/**
- * 7) memo · useCallback · useMemo
- * - useCallback: 함수 참조를 deps가 같을 때 유지 → memo된 자식에 넘길 콜백에 자주 사용.
- * - useMemo: 값(필터링 결과 등)을 deps가 같을 때 재사용.
- */
 function App() {
-  const [todos, setTodos] = useState(readTodosFromStorage)
+  const [todos, setTodos] = useLocalStorageTodos(STORAGE_KEY, defaultTodos)
   const [draft, setDraft] = useState('')
   const [filter, setFilter] = useState('all')
   const inputRef = useRef(null)
@@ -45,11 +29,7 @@ function App() {
     setTodos((prev) =>
       prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
     )
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
-  }, [todos])
+  }, [setTodos])
 
   useEffect(() => {
     const left = todos.filter((t) => !t.done).length
@@ -70,13 +50,13 @@ function App() {
       <div className="app-top-bar">
         <ThemeToggle />
       </div>
-      <Header step={7} stepLabel="memo · useCallback · useMemo" title="React 학습 할 일" itemCount={todos.length} />
+      <Header step={8} stepLabel="custom hook" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="최적화 훅 설명">
+      <section className="note" aria-label="커스텀 훅 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          <code>TodoItem</code>은 <code>memo</code>, <code>handleToggle</code>은 <code>useCallback</code>, 보이는 목록은{' '}
-          <code>useMemo</code>로 필터링. 필터만 바꿀 때 완료된 행 등 변경 없는 항목의 리렌더를 줄입니다.
+          <code>useLocalStorageTodos</code>로 저장소 동기화 로직 분리, <code>useTheme</code>으로 Context
+          구독을 한 줄로 재사용.
         </p>
       </section>
 
