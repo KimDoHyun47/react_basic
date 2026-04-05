@@ -1,6 +1,5 @@
-import { createContext, useEffect, useMemo, useState } from 'react'
-
-export const ThemeContext = createContext(null)
+import { useEffect, useMemo, useState } from 'react'
+import { ThemeContext } from './themeContext.js'
 
 function readInitialMode() {
   try {
