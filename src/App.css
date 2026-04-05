@@ -54,6 +54,59 @@
   color: var(--done);
 }
 
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.todo-list button.todo-toggle {
+  flex: 1;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.todo-list button.todo-toggle:hover {
+  color: var(--text-h);
+}
+
+.add-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.add-form button[type='submit'] {
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+.add-form button[type='submit']:hover {
+  filter: brightness(1.08);
+}
+
 .hint {
   font-size: 0.8rem;
   opacity: 0.85;
