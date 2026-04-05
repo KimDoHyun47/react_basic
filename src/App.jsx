@@ -1,120 +1,53 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+/**
+ * 1) JSX
+ * - HTML이 아니라 JavaScript 안의 XML 비슷한 문법입니다. → 트랜스파일 후 createElement 호출.
+ * - class 대신 className, for 대신 htmlFor.
+ * - 중괄호 { } 안에 JS 표현식(값)을 넣을 수 있습니다.
+ * - 조건/반복도 JS로 작성 후 { }에 넣습니다.
+ * - 리스트를 map 할 때는 형제 요소 구분을 위해 key가 필요합니다.
+ */
 function App() {
-  const [count, setCount] = useState(0)
+  const stepLabel = 'JSX'
+  const itemCount = 2
+
+  const todos = [
+    { id: 'a', text: 'JSX: 표현식과 className', done: true },
+    { id: 'b', text: '다음: props로 컴포넌트 나누기', done: false },
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+    <div className="app">
+      <header>
+        <span className="lesson-badge">단계 1 · {stepLabel}</span>
+        <h1>React 학습 할 일</h1>
+        <p>
+          항목 수: <strong>{itemCount}</strong> (중괄호로 값 출력)
+        </p>
+      </header>
+
+      <section className="note" aria-label="JSX 설명">
+        <h2>이 단계에서 보는 것</h2>
+        <p>
+          <code>{'{변수}'}</code>, <code>className</code>, 삼항/논리 연산,{' '}
+          <code>array.map</code> 과 <code>key</code>
+        </p>
+        <p className="hint">아직 버튼으로 바꾸는 건 없음 → 다음 단계에서 props·state로 연결합니다.</p>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+      <section className="todo-card" aria-label="할 일 목록(정적)">
+        <h2>할 일 (정적 데이터)</h2>
+        <ul className="todo-list">
+          {todos.map((todo) => (
+            <li key={todo.id} className={todo.done ? 'done' : ''}>
+              {todo.done ? '✓ ' : '○ '}
+              {todo.text}
             </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </div>
   )
 }
 
