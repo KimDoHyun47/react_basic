@@ -1,19 +1,44 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import TodoList from './components/TodoList.jsx'
 
+const STORAGE_KEY = 'react-learn-todos'
+
+const defaultTodos = [
+  { id: 'seed-1', text: 'localStorage에 자동 저장됨', done: false },
+  { id: 'seed-2', text: '탭 제목에 미완료 개수 표시', done: false },
+]
+
+function readTodosFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return defaultTodos
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return defaultTodos
+    return parsed
+  } catch {
+    return defaultTodos
+  }
+}
+
 /**
- * 3) state (useState)
- * - 컴포넌트 안에서 바뀌는 값은 state로 두고, setState로만 갱신 → 리렌더.
- * - 배열/객체는 불변 업데이트(복사 후 수정).
+ * 4) useEffect
+ * - 렌더 이후 실행되는 부수 효과(side effect).
+ * - 의존성 배열 [deps]: 바뀔 때마다 다시 실행. [] 이면 마운트 시 한 번(클린업은 언마운트).
  */
 function App() {
-  const [todos, setTodos] = useState([
-    { id: crypto.randomUUID(), text: '클릭해서 완료 토글', done: false },
-    { id: crypto.randomUUID(), text: '아래 입력으로 항목 추가', done: false },
-  ])
+  const [todos, setTodos] = useState(readTodosFromStorage)
   const [draft, setDraft] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  }, [todos])
+
+  useEffect(() => {
+    const left = todos.filter((t) => !t.done).length
+    document.title = left === 0 ? 'React 학습 — 모두 완료' : `React 학습 — 미완료 ${left}개`
+  }, [todos])
 
   function handleToggle(id) {
     setTodos((prev) =>
@@ -31,13 +56,13 @@ function App() {
 
   return (
     <div className="app">
-      <Header stepLabel="state" title="React 학습 할 일" itemCount={todos.length} />
+      <Header step={4} stepLabel="useEffect" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="state 설명">
+      <section className="note" aria-label="useEffect 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          <code>useState</code>로 목록·입력값 관리, <code>onToggle</code> 콜백을 props로 내려 자식이
-          부모 state를 간접 갱신.
+          <code>todos</code>가 바뀔 때마다 <code>localStorage</code>에 저장,{' '}
+          <code>document.title</code> 갱신.
         </p>
       </section>
 
