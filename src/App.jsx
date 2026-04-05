@@ -1,51 +1,33 @@
 import './App.css'
+import Header from './components/Header.jsx'
+import TodoList from './components/TodoList.jsx'
 
 /**
- * 1) JSX
- * - HTML이 아니라 JavaScript 안의 XML 비슷한 문법입니다. → 트랜스파일 후 createElement 호출.
- * - class 대신 className, for 대신 htmlFor.
- * - 중괄호 { } 안에 JS 표현식(값)을 넣을 수 있습니다.
- * - 조건/반복도 JS로 작성 후 { }에 넣습니다.
- * - 리스트를 map 할 때는 형제 요소 구분을 위해 key가 필요합니다.
+ * 2) props
+ * - 컴포넌트를 작게 나누고, 데이터는 부모 → 자식으로만 내려보냅니다.
+ * - 자식이 부모를 바꾸려면 "콜백 함수"를 props로 내려야 함 → 다음 단계(state)에서 연결.
  */
 function App() {
-  const stepLabel = 'JSX'
-  const itemCount = 2
-
   const todos = [
-    { id: 'a', text: 'JSX: 표현식과 className', done: true },
-    { id: 'b', text: '다음: props로 컴포넌트 나누기', done: false },
+    { id: 'a', text: 'props: Header, TodoList, TodoItem', done: true },
+    { id: 'b', text: '다음: useState로 목록을 상태로', done: false },
   ]
 
   return (
     <div className="app">
-      <header>
-        <span className="lesson-badge">단계 1 · {stepLabel}</span>
-        <h1>React 학습 할 일</h1>
-        <p>
-          항목 수: <strong>{itemCount}</strong> (중괄호로 값 출력)
-        </p>
-      </header>
+      <Header stepLabel="props" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="JSX 설명">
+      <section className="note" aria-label="props 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          <code>{'{변수}'}</code>, <code>className</code>, 삼항/논리 연산,{' '}
-          <code>array.map</code> 과 <code>key</code>
+          <code>Header</code>에 문자열·숫자 전달, <code>TodoList</code>에 <code>todos</code> 배열 전달,
+          내부에서 <code>TodoItem</code>으로 쪼개기.
         </p>
-        <p className="hint">아직 버튼으로 바꾸는 건 없음 → 다음 단계에서 props·state로 연결합니다.</p>
       </section>
 
-      <section className="todo-card" aria-label="할 일 목록(정적)">
-        <h2>할 일 (정적 데이터)</h2>
-        <ul className="todo-list">
-          {todos.map((todo) => (
-            <li key={todo.id} className={todo.done ? 'done' : ''}>
-              {todo.done ? '✓ ' : '○ '}
-              {todo.text}
-            </li>
-          ))}
-        </ul>
+      <section className="todo-card" aria-label="할 일 목록">
+        <h2>할 일 (정적, props로 전달)</h2>
+        <TodoList todos={todos} />
       </section>
     </div>
   )
