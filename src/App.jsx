@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import TodoList from './components/TodoList.jsx'
 
 const STORAGE_KEY = 'react-learn-todos'
@@ -59,13 +60,16 @@ function App() {
 
   return (
     <div className="app">
-      <Header step={5} stepLabel="useRef" title="React 학습 할 일" itemCount={todos.length} />
+      <div className="app-top-bar">
+        <ThemeToggle />
+      </div>
+      <Header step={6} stepLabel="useContext" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="useRef 설명">
+      <section className="note" aria-label="useContext 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          항목 추가 후 입력창에 <code>focus</code>, &quot;목록 맨 위로&quot;는{' '}
-          <code>scrollIntoView</code>용 앵커 DOM 참조.
+          <code>ThemeProvider</code> + <code>useContext(ThemeContext)</code>로 테마 토글.{' '}
+          <code>document.documentElement</code>의 <code>data-theme</code>와 CSS 변수로 스타일 전환.
         </p>
       </section>
 

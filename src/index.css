@@ -18,17 +18,15 @@
   -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #b8b3c4;
-    --text-h: #f2effa;
-    --bg: #12101a;
-    --surface: #1c1926;
-    --border: #2f2a3d;
-    --accent: #a78bfa;
-    --accent-muted: rgba(167, 139, 250, 0.15);
-    --done: #34d399;
-  }
+html[data-theme='dark'] {
+  --text: #b8b3c4;
+  --text-h: #f2effa;
+  --bg: #12101a;
+  --surface: #1c1926;
+  --border: #2f2a3d;
+  --accent: #a78bfa;
+  --accent-muted: rgba(167, 139, 250, 0.15);
+  --done: #34d399;
 }
 
 * {
@@ -73,4 +71,10 @@ h2 {
 
 p {
   margin: 0;
+}
+
+.app-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
 }
