@@ -107,6 +107,34 @@
   filter: brightness(1.08);
 }
 
+.todo-card-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+button.btn-secondary {
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+button.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.list-anchor {
+  scroll-margin-top: 0.5rem;
+}
+
 .hint {
   font-size: 0.8rem;
   opacity: 0.85;

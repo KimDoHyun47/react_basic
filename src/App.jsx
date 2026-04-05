@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import TodoList from './components/TodoList.jsx'
@@ -23,13 +23,15 @@ function readTodosFromStorage() {
 }
 
 /**
- * 4) useEffect
- * - 렌더 이후 실행되는 부수 효과(side effect).
- * - 의존성 배열 [deps]: 바뀔 때마다 다시 실행. [] 이면 마운트 시 한 번(클린업은 언마운트).
+ * 5) useRef
+ * - .current에 DOM 노드나 임의 값을 담을 수 있음. ref 변경은 리렌더를 유발하지 않음.
+ * - 여기서는 입력 포커스, 스크롤 앵커에 사용.
  */
 function App() {
   const [todos, setTodos] = useState(readTodosFromStorage)
   const [draft, setDraft] = useState('')
+  const inputRef = useRef(null)
+  const listTopRef = useRef(null)
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
@@ -52,25 +54,37 @@ function App() {
     if (!text) return
     setTodos((prev) => [...prev, { id: crypto.randomUUID(), text, done: false }])
     setDraft('')
+    queueMicrotask(() => inputRef.current?.focus())
   }
 
   return (
     <div className="app">
-      <Header step={4} stepLabel="useEffect" title="React 학습 할 일" itemCount={todos.length} />
+      <Header step={5} stepLabel="useRef" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="useEffect 설명">
+      <section className="note" aria-label="useRef 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          <code>todos</code>가 바뀔 때마다 <code>localStorage</code>에 저장,{' '}
-          <code>document.title</code> 갱신.
+          항목 추가 후 입력창에 <code>focus</code>, &quot;목록 맨 위로&quot;는{' '}
+          <code>scrollIntoView</code>용 앵커 DOM 참조.
         </p>
       </section>
 
       <section className="todo-card" aria-label="할 일 목록">
-        <h2>할 일</h2>
+        <div className="todo-card-toolbar">
+          <h2 style={{ margin: 0, flex: '1 1 auto' }}>할 일</h2>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            목록 맨 위로
+          </button>
+        </div>
+        <div ref={listTopRef} className="list-anchor" aria-hidden />
         <TodoList todos={todos} onToggle={handleToggle} />
         <form className="add-form" onSubmit={handleSubmit}>
           <input
+            ref={inputRef}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="새 할 일"
