@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
@@ -24,15 +24,28 @@ function readTodosFromStorage() {
 }
 
 /**
- * 5) useRef
- * - .current에 DOM 노드나 임의 값을 담을 수 있음. ref 변경은 리렌더를 유발하지 않음.
- * - 여기서는 입력 포커스, 스크롤 앵커에 사용.
+ * 7) memo · useCallback · useMemo
+ * - useCallback: 함수 참조를 deps가 같을 때 유지 → memo된 자식에 넘길 콜백에 자주 사용.
+ * - useMemo: 값(필터링 결과 등)을 deps가 같을 때 재사용.
  */
 function App() {
   const [todos, setTodos] = useState(readTodosFromStorage)
   const [draft, setDraft] = useState('')
+  const [filter, setFilter] = useState('all')
   const inputRef = useRef(null)
   const listTopRef = useRef(null)
+
+  const visibleTodos = useMemo(() => {
+    if (filter === 'active') return todos.filter((t) => !t.done)
+    if (filter === 'done') return todos.filter((t) => t.done)
+    return todos
+  }, [todos, filter])
+
+  const handleToggle = useCallback((id) => {
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+    )
+  }, [])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
@@ -42,12 +55,6 @@ function App() {
     const left = todos.filter((t) => !t.done).length
     document.title = left === 0 ? 'React 학습 — 모두 완료' : `React 학습 — 미완료 ${left}개`
   }, [todos])
-
-  function handleToggle(id) {
-    setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
-    )
-  }
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -63,13 +70,13 @@ function App() {
       <div className="app-top-bar">
         <ThemeToggle />
       </div>
-      <Header step={6} stepLabel="useContext" title="React 학습 할 일" itemCount={todos.length} />
+      <Header step={7} stepLabel="memo · useCallback · useMemo" title="React 학습 할 일" itemCount={todos.length} />
 
-      <section className="note" aria-label="useContext 설명">
+      <section className="note" aria-label="최적화 훅 설명">
         <h2>이 단계에서 보는 것</h2>
         <p>
-          <code>ThemeProvider</code> + <code>useContext(ThemeContext)</code>로 테마 토글.{' '}
-          <code>document.documentElement</code>의 <code>data-theme</code>와 CSS 변수로 스타일 전환.
+          <code>TodoItem</code>은 <code>memo</code>, <code>handleToggle</code>은 <code>useCallback</code>, 보이는 목록은{' '}
+          <code>useMemo</code>로 필터링. 필터만 바꿀 때 완료된 행 등 변경 없는 항목의 리렌더를 줄입니다.
         </p>
       </section>
 
@@ -84,8 +91,24 @@ function App() {
             목록 맨 위로
           </button>
         </div>
+        <div className="filter-bar" role="group" aria-label="목록 필터">
+          {[
+            { id: 'all', label: '전체' },
+            { id: 'active', label: '진행 중' },
+            { id: 'done', label: '완료' },
+          ].map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={filter === f.id ? 'filter-active' : ''}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
         <div ref={listTopRef} className="list-anchor" aria-hidden />
-        <TodoList todos={todos} onToggle={handleToggle} />
+        <TodoList todos={visibleTodos} onToggle={handleToggle} />
         <form className="add-form" onSubmit={handleSubmit}>
           <input
             ref={inputRef}

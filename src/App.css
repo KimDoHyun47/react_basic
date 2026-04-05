@@ -135,6 +135,31 @@ button.btn-secondary:hover {
   scroll-margin-top: 0.5rem;
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.filter-bar button {
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.filter-bar button.filter-active {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .hint {
   font-size: 0.8rem;
   opacity: 0.85;
